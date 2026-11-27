@@ -13,14 +13,3 @@ SPH_DATA/
 ├── metadata.csv/
 ├── code.csv/
 ```
-### Current Progress: The infomration and code code for current progress on Conventional Statistical Classification can be viewed [here](Conventional%20Statistical%20Classification). Information on ECG-FM, its repository, and setup can be found [here](https://github.com/bowang-lab/ecg-fm)
-
-## Team Plan
-### Literature Review: Urbana (lead) - Hasan, Hope (Collaborators)
-### Data Intepretation: Isabel (lead) - Urbana (Collaborators)
-### Model Implementation: Hasan (lead) - Isabel (Collaborators)
-### Data Analysis & Validation:  Hasan, Isabel (leads)
-### Ethics & End-User Analysis: Hope (lead) - Hasan, Urbana (Collaborators)
-
-## GANNT Chart
-### https://docs.google.com/spreadsheets/d/1TUUEXa37Q9pganrWsx7lFlimVTslEGeHX7SFefxw84k/edit?usp=sharing 
