@@ -72,7 +72,7 @@ The **primary result** is the paired difference in AUPRC between C and A\* (**C 
 |---|---|---|
 | 01 embedding extraction | Colab GPU | `requirements-extraction.txt` (PyTorch, h5py, huggingface_hub, tqdm) + fairseq-signals |
 | 02 embedding validation | Colab CPU | `requirements.txt` (NumPy, pandas, scikit-learn, Matplotlib) |
-| 03 conventional features | local | see [here](https://github.com/HasanM-M/BMEN-600-Group-14/blob/main/Conventional%20Measurments/README.md) for specific details |
+| 03 conventional features | local | see [here](https://github.com/HasanM-M/BMEN-600-Group-14/blob/main/notebooks/README.md) for specific details |
 | 04 comparison | Colab CPU | `requirements.txt` |
 
 **Colab setup (all notebooks).**
