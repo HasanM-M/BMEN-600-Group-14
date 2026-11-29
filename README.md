@@ -60,7 +60,6 @@ The **primary result** is the paired difference in AUPRC between C and A\* (**C 
 ├── results/                                    
 │   ├── tables/                                 # CSV tables
 │   ├── figures/                                # PNG figures
-│   └── validation/                             # embedding-validation outputs
 ```
 
 ## 5. Software and setup
