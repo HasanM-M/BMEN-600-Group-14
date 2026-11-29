@@ -52,7 +52,6 @@ The **primary result** is the paired difference in AUPRC between C and A\* (**C 
 ├── README.md                                   # this file
 ├── requirements.txt                            # packages for the validation + comparison notebooks (CPU)
 ├── requirements-extraction.txt                 # extra packages for embedding extraction (GPU)
-├── .gitignore                                  # keeps raw data, embeddings and caches out of git
 ├── notebooks/                                  # all analysis code, in workflow order
 │   ├── 01_sph_embedding_extraction.ipynb       # preprocess signals + ECG-FM embeddings (Colab, GPU)
 │   ├── 02_sph_embedding_validation.ipynb       # audit: alignment, leakage checks, controls (Colab, CPU)
