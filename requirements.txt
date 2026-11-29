@@ -1,0 +1,9 @@
+# Packages for notebooks 02 (embedding validation) and 04 (comparison). CPU only.
+# Google Colab already provides these; use this file for a local run:  pip install -r requirements.txt
+# Lower bounds reflect the scikit-learn features used (StratifiedGroupKFold needs >= 1.0); older versions were not tested.
+# The notebooks print the exact versions they ran with in their first cell.
+numpy>=1.21
+pandas>=1.3
+scikit-learn>=1.0
+matplotlib>=3.4
+jupyterlab
