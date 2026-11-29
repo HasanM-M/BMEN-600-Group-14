@@ -55,7 +55,7 @@ The **primary result** is the paired difference in AUPRC between C and A\* (**C 
 ├── notebooks/                                  # all analysis code, in workflow order
 │   ├── 01_sph_embedding_extraction.ipynb       # preprocess signals + ECG-FM embeddings (Colab, GPU)
 │   ├── 02_sph_embedding_validation.ipynb       # audit: alignment, leakage checks, controls (Colab, CPU)
-│   ├── 03_afib_statistical_local.[ext]         # conventional features from the 12-lead signals (Python 3.9+)
+│   ├── 03_afib_statistical_local.ipynb         # conventional features from the 12-lead signals (Python 3.9+)
 │   └── 04_multilabel_12lead_comparison.ipynb   # MAIN ANALYSIS: models, comparison, all reported tables/figures (Colab, CPU)
 ├── results/                                    # outputs copied from the notebooks (Section 7)
 │   ├── tables/                                 # CSV tables
