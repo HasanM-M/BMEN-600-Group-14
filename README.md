@@ -24,7 +24,6 @@ The **primary result** is the paired difference in AUPRC between C and A\* (**C 
 
 * **Publication:** Liu *et al.* (2022), *Scientific Data* 9:272. https://doi.org/10.1038/s41597-022-01403-5
 * **Source and version:** figshare collection v1, https://doi.org/10.6084/m9.figshare.c.5779802.v1
-* **Date accessed:** [date]
 * **One independent case = one patient.** About 4% of patients have more than one record, so every split is grouped by `Patient_ID`.
 * **License:** the article is CC BY 4.0 [confirm the license on the figshare data record]. No account or credentialed access is needed.
 * **Pretrained model:** ECG-FM checkpoint `mimic_iv_ecg_physionet_pretrained.pt` ([Hugging Face `wanglab/ecg-fm`](https://huggingface.co/wanglab/ecg-fm); [paper](https://arxiv.org/abs/2408.05178)), run through [fairseq-signals](https://github.com/Jwoo5/fairseq-signals). SPH is not among ECG-FM's documented pretraining sources (MIMIC-IV-ECG and PhysioNet 2021).
@@ -39,16 +38,12 @@ The **primary result** is the paired difference in AUPRC between C and A\* (**C 
 | `code.csv` | AHA code descriptions | https://ndownloader.figshare.com/files/32630954 |
 | `records.tar` | the 25,770 signals (`.h5`); **large, check the size first** | https://ndownloader.figshare.com/files/32630684 |
 
-Check the archive size first with `wget --spider -S <link> 2>&1 | grep -i length`. The notebooks download the two small label files automatically. `records.tar` is only needed for steps 1 and 3 below.
-
-**Derived inputs (made by this project, not on figshare).** The comparison notebook needs two files. Both can be regenerated from the raw data (steps 1 and 3), or downloaded from [link to shared folder / release].
+**Derived inputs (made by this project, not on figshare).** 
 
 | File | What it is | Made by |
 |---|---|---|
 | `sph_ecgfm_all.npz` | one 768-d ECG-FM embedding per record (arrays `ids`, `emb`), about 80 MB | `01_sph_embedding_extraction` |
 | `Independent_AFib_Statistical_Report.csv` | per-record heart rate, CV_RR, RMSSD and beat count for each of the 12 leads (`Lead_0` to `Lead_11`, standard order I, II, III, aVR, aVL, aVF, V1 to V6), plus ID, age, sex and AHA codes | `03_afib_statistical_local` |
-
-> Raw signals and embeddings are **not committed** (see `.gitignore`). Do not redistribute the raw data beyond the terms of the dataset license.
 
 ## 4. Repository map
 
@@ -61,27 +56,24 @@ Check the archive size first with `wget --spider -S <link> 2>&1 | grep -i length
 ├── notebooks/                                  # all analysis code, in workflow order
 │   ├── 01_sph_embedding_extraction.ipynb       # preprocess signals + ECG-FM embeddings (Colab, GPU)
 │   ├── 02_sph_embedding_validation.ipynb       # audit: alignment, leakage checks, controls (Colab, CPU)
-│   ├── 03_afib_statistical_local.[ext]         # conventional features from the 12-lead signals (run locally)
+│   ├── 03_afib_statistical_local.[ext]         # conventional features from the 12-lead signals (Python 3.9+)
 │   └── 04_multilabel_12lead_comparison.ipynb   # MAIN ANALYSIS: models, comparison, all reported tables/figures (Colab, CPU)
 ├── results/                                    # outputs copied from the notebooks (Section 7)
 │   ├── tables/                                 # CSV tables
 │   ├── figures/                                # PNG figures
 │   └── validation/                             # embedding-validation outputs
-├── docs/                                       # [report PDF, methods notes]
 └── data/                                       # NOT committed; see "How to access the data"
 ```
 
-*(`04_multilabel_12lead_comparison.ipynb` was run in Colab as `08_multilabel_12lead`. Adjust names to match your repository.)*
-
 ## 5. Software and setup
 
-**Platform and language.** Python 3 in Google Colab (the version is printed by the first cell of each notebook). Steps 2 and 4 run on a free **CPU** runtime; step 1 needs a **GPU** (T4 was used); step 3 runs on a local machine [Python version, OS].
+**Platform and language.** Python 3 in Google Colab (the version is printed by the first cell of each notebook). Steps 2 and 4 run on a free **CPU** runtime; step 1 needs a **GPU** (T4 was used); step 3 runs on a local machine (Python 3.9+, Linux, macOS, or Windows).
 
 | Notebook | Runtime | Packages |
 |---|---|---|
 | 01 embedding extraction | Colab GPU | `requirements-extraction.txt` (PyTorch, h5py, huggingface_hub, tqdm) + fairseq-signals |
 | 02 embedding validation | Colab CPU | `requirements.txt` (NumPy, pandas, scikit-learn, Matplotlib) |
-| 03 conventional features | local | [list the packages the script imports] |
+| 03 conventional features | local | see [here](https://github.com/HasanM-M/BMEN-600-Group-14/blob/main/Conventional%20Measurments/README.md) for specific details |
 | 04 comparison | Colab CPU | `requirements.txt` |
 
 **Colab setup (all notebooks).**
@@ -104,11 +96,10 @@ Check the archive size first with `wget --spider -S <link> 2>&1 | grep -i length
 
 Steps 1 to 3 produce the two derived inputs; if you were given them, **skip to step 4**.
 
-1. **Embeddings.** Open `01_sph_embedding_extraction.ipynb` on a GPU runtime. It downloads `records.tar`, z-scores each lead, cuts each record into complete 5-second windows (2,500 samples at 500 Hz), passes them through the frozen ECG-FM encoder, and averages to one 768-d vector per record. Output: `sph_ecgfm_all.npz` (saved in chunks of 2,000 records and merged). [Runtime: ...]
+1. **Embeddings.** Open `01_sph_embedding_extraction.ipynb` on a GPU runtime. It downloads `records.tar`, z-scores each lead, cuts each record into complete 5-second windows (2,500 samples at 500 Hz), passes them through the frozen ECG-FM encoder, and averages to one 768-d vector per record. Output: `sph_ecgfm_all.npz` (saved in chunks of 2,000 records and merged). 
 2. **Validation.** Open `02_sph_embedding_validation.ipynb`. It checks that the embeddings are aligned to the right records, that train and test folds share no patients or near-duplicate ECGs, and that control analyses behave as expected. Output: `validation_summary.csv` and two figures.
-3. **Conventional features.** Run `03_afib_statistical_local.[ext]` locally with [inputs and command]. Output: `Independent_AFib_Statistical_Report.csv`.
-4. **Comparison (main analysis).** Open `04_multilabel_12lead_comparison.ipynb`, confirm the code descriptions printed in section 2 (50 = AF, 23 = sinus arrhythmia, 22 = sinus bradycardia, 21 = sinus tachycardia, 1 = Normal ECG), and **Runtime → Run all**. Defaults: `N_BOOT = 500`, `TUNE = False`, `SEED = 0`; use `N_BOOT = 2000` for final figures. Everything is saved to `OUT_DIR/multilabel_12lead/`; predictions are cached per label so a disconnect only costs the label in progress (`RESUME = False` refits everything). [Runtime: ...]
-
+3. **Conventional features.** Run `03_afib_statistical_local.[ext]` locally. Output: `Independent_AFib_Statistical_Report.csv`.
+4. **Comparison (main analysis).** Open `04_multilabel_12lead_comparison.ipynb`, confirm the code descriptions printed in section 2 (50 = AF, 23 = sinus arrhythmia, 22 = sinus bradycardia, 21 = sinus tachycardia, 1 = Normal ECG), and **Runtime → Run all**. Defaults: `N_BOOT = 500`, `TUNE = False`, `SEED = 0`; use `N_BOOT = 2000` for final figures. Everything is saved to `OUT_DIR/multilabel_12lead/`; predictions are cached per label so a disconnect only costs the label in progress (`RESUME = False` refits everything). 
 ## 7. Expected outputs
 
 **The primary result, the main tables and the main figures are all generated by `04_multilabel_12lead_comparison.ipynb`** (notebook figure numbers may differ from the report's). After running it, copy the files below from `OUT_DIR/multilabel_12lead/` into `results/tables` and `results/figures`.
@@ -146,15 +137,7 @@ Steps 1 to 3 produce the two derived inputs; if you were given them, **skip to s
 * The notebooks print package versions in their first cell. [Optional: attach a `pip freeze` snapshot.]
 * The conventional baseline is heart rate and RR-interval variability only (no P-wave, PR, QRS, QT or axis features), so describe it as "12-lead rhythm features."
 
-## 9. Submitted version
-
-The version of this repository submitted for grading is:
-
-**Commit:** [full 40-character commit hash]  
-**Link:** https://github.com/YOUR-USERNAME/YOUR-REPO/commit/[hash]  
-**Tag:** `[final-submission]`
-
-## 10. Responsible use and limitations
+## 9. Responsible use and limitations
 
 * The data were de-identified by the dataset authors; we made no attempt to link records to outside data, and we do not redistribute raw signals or embeddings.
 * One hospital, one device, adults only. Labels are cardiologist interpretations converted from Chinese reports by translation rules, so scores measure agreement with those labels, and label prevalences are not population rates.
@@ -162,6 +145,6 @@ The version of this repository submitted for grading is:
 * Research code only; **not validated for clinical use.**
 * [AI-assistance disclosure, if your course requires it.]
 
-## 11. Citation and license
+## 10. Citation and license
 
 Please cite Liu *et al.* (2022) and the ECG-FM paper (McKeen *et al.*, 2024; arXiv:2408.05178) [confirm the author list]. Code license: [choose, e.g. MIT]. The dataset keeps its own license (see the figshare record).
