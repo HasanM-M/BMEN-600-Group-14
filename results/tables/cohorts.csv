@@ -1,0 +1,6 @@
+Label,Records,Positives,Positive patients,Prevalence (= chance AUPRC),Removed (drop code only)
+AF,25671,675,634,0.0263,99
+SinusArrhythmia,25770,1553,1527,0.0603,0
+SinusBradycardia,25770,2711,2640,0.1052,0
+SinusTachycardia,25770,725,705,0.0281,0
+Normal,25770,13905,13498,0.5396,0
