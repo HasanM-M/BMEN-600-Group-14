@@ -2,6 +2,8 @@
 
 **Notebook:** `03_afib_Statistical_Local.ipynb` **Project:** BMEN600 – Group 14
 
+**This README file contains information only for setup and running the above mentioned .ipynb file for conventional feature extraction for this project. Information on running the other .ipynb files can be seen in the main branch README**
+
 Extracts per-lead heart rate, CV of R-R intervals and RMSSD from every 12-lead ECG in the SPH dataset, and exports a feature table for later steps.
 
 > **About the "AFib" naming:** This notebook was first written for AFib detection, so the notebook, functions and output files have "AFib" in their names. The features themselves are general heart-rate-variability measures, and later steps of the project used them for other rhythm classes as well. The names were kept so that existing scripts that load these files still work.
