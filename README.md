@@ -1,6 +1,6 @@
 # Does a pretrained ECG foundation model capture cardiac information beyond conventional ECG measurements?
 
-**Team:** [Hasan Murad, Isabel Cameron, Urbana Alam, Hope Bi] | **Course:** BMEN 600 Final Project, [term] 
+**Team:** Hasan Murad, Isabel Cameron, Urbana Alam, Hope Bi | **Course:** BMEN 600 Final Project, F26 
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YOUR-USERNAME/YOUR-REPO/blob/main/notebooks/04_multilabel_12lead_comparison.ipynb)
 
