@@ -95,7 +95,7 @@ Steps 1 to 3 produce the two derived inputs; if you were given them, **skip to s
 
 1. **Embeddings.** Open `01_sph_embedding_extraction.ipynb` on a GPU runtime. It downloads `records.tar`, z-scores each lead, cuts each record into complete 5-second windows (2,500 samples at 500 Hz), passes them through the frozen ECG-FM encoder, and averages to one 768-d vector per record. Output: `sph_ecgfm_all.npz` (saved in chunks of 2,000 records and merged). 
 2. **Validation.** Open `02_sph_embedding_validation.ipynb`. It checks that the embeddings are aligned to the right records, that train and test folds share no patients or near-duplicate ECGs, and that control analyses behave as expected. Output: `validation_summary.csv` and two figures.
-3. **Conventional features.** Run `03_afib_statistical_local.ipynb` locally. Output: `Independent_AFib_Statistical_Report.csv`.
+3. **Conventional features.** Run `03_afib_statistical_local.ipynb` locally. More information on the conventional feature creation can be found in its designated [ReadMe](https://github.com/HasanM-M/BMEN-600-Group-14/blob/main/notebooks/README.md) Output: `Independent_AFib_Statistical_Report.csv`.
 4. **Comparison (main analysis).** Open `04_multilabel_12lead_comparison.ipynb`, confirm the code descriptions printed in section 2 (50 = AF, 23 = sinus arrhythmia, 22 = sinus bradycardia, 21 = sinus tachycardia, 1 = Normal ECG), and **Runtime → Run all**. Defaults: `N_BOOT = 500`, `TUNE = False`, `SEED = 0`; use `N_BOOT = 2000` for final figures. Everything is saved to `OUT_DIR/multilabel_12lead/`; predictions are cached per label so a disconnect only costs the label in progress (`RESUME = False` refits everything). 
 ## 7. Expected outputs
 
