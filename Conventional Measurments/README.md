@@ -1,6 +1,6 @@
 # AFib Statistical Feature Extraction
 
-**Notebook:** `03_aFib_statistical_local.ipynb` **Project:** BMEN600 – Group 14
+**Notebook:** `03_afib_statistical_local.ipynb` **Project:** BMEN600 – Group 14
 
 Extracts per-lead heart rate, CV of R-R intervals and RMSSD from every 12-lead ECG in the SPH dataset, and exports a feature table for later steps.
 
